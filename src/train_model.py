@@ -1,0 +1,31 @@
+import joblib
+
+from sklearn.model_selection import train_test_split
+
+from sklearn.ensemble import GradientBoostingClassifier
+
+from sklearn.metrics import classification_report
+
+from preprocess import load_and_preprocess
+
+X, y, scaler = load_and_preprocess("../data/5g_network_data.csv")
+
+X_train, X_test, y_train, y_test = train_test_split(
+
+    X, y, test_size=0.2, random_state=42
+
+)
+
+model = GradientBoostingClassifier()
+
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+print("\n=== MODEL PERFORMANCE REPORT ===")
+
+print(classification_report(y_test, y_pred))
+
+joblib.dump(model, "../model/fault_model.pkl")
+joblib.dump(scaler, "../model/scaler.pkl")
+print("\n model and scaler saved successfully!")
